@@ -1,0 +1,15 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-graph-projector
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+        - name: backend-graph-projector
+          env:
+            - name: ENVIRONMENT
+              value: "prod"
+            - name: AWS_NEO4J_SECRET_NAME
+              value: "neo4j/prod/backend-users"

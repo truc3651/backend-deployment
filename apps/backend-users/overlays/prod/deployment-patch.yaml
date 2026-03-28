@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-users
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+        - name: backend-users
+          env:
+            - name: ENVIRONMENT
+              value: "prod"
+            - name: AWS_POSTGRESQL_SECRET_NAME
+              value: "postgresql/prod/backend-users"
+            - name: AWS_NEO4J_SECRET_NAME
+              value: "neo4j/prod/backend-users"
+            - name: AWS_CACHE_SECRET_NAME
+              value: "cache/prod/valkey-credentials"
+            - name: AWS_KAFKA_SECRET_NAME
+              value: "msk/prod/bootstrap-brokers"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
